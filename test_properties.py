@@ -38,6 +38,12 @@ def test_sd_non_negative_and_sample_ge_population(values):
     assert compute_sd(values, sd_type="sample") >= pop - 1e-12
 
 
+def test_compute_sd_handles_extreme_tiny_values():
+    values = [0.0, 0.0, 0.0, 2.7684795119845547e-164]
+    assert compute_sd(values) == pytest.approx(1.198219247e-164)
+    assert compute_sd(values, sd_type="sample") >= compute_sd(values)
+
+
 @given(quality_lists)
 def test_j_from_values_matches_formula(values):
     res = j_from_quality_values(values)
