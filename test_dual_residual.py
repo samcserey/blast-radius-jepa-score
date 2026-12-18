@@ -9,17 +9,18 @@ Author: Sam C. Serey (Isamantix) · CMT HumanAI Research & Development LLC
 """
 
 import math
+
 import pytest
 
 from dual_residual import (
-    compute_sd,
-    sd_adjusted_jepa_score,
-    j_from_quality_values,
-    horizon_factor,
     blast_radius_penalty,
     combined_modulated_score,
-    tvs_quarantine_check,
+    compute_sd,
     dit_residual_weight,
+    horizon_factor,
+    j_from_quality_values,
+    sd_adjusted_jepa_score,
+    tvs_quarantine_check,
 )
 
 # ---------- Test 1 — J = 1 / (1 + SD) ----------
@@ -197,3 +198,52 @@ def test_dit_residual_backwards_compat_with_latent_sd():
     )
     assert res["sd_dit"] == pytest.approx(0.7)
     assert res["quality_weight_J"] == pytest.approx(1.0 / 1.7)
+
+
+# ---------- Test 7 — Locked values from README / SD_DEFINITION ----------
+
+@pytest.mark.parametrize(
+    "sd, expected_j",
+    [(0.00, 1.00), (0.10, 0.91), (0.25, 0.80), (0.50, 0.67), (1.00, 0.50), (2.00, 0.33)],
+)
+def test_published_j_curve(sd, expected_j):
+    """README J Curve."""
+    assert sd_adjusted_jepa_score(sd) == pytest.approx(expected_j, abs=0.005)
+
+def test_published_worked_example():
+    """README: Final = 11 x 0.80 = 8.8 at SD = 0.25."""
+    res = combined_modulated_score(base_score=11.0, penalties=[0.0], sd=0.25)
+    assert res["final_score"] == pytest.approx(8.8)
+
+# ---------- Test 8 — Edge cases ----------
+
+def test_sample_sd_larger_than_population():
+    q = [0.80, 0.85, 0.75, 0.90, 0.82]
+    assert compute_sd(q, sd_type="sample") > compute_sd(q, sd_type="population")
+    assert compute_sd(q, sd_type="sample") == pytest.approx(math.sqrt(0.01252 / 4), abs=1e-3)
+
+def test_compute_sd_rejects_bad_sd_type():
+    with pytest.raises(ValueError):
+        compute_sd([0.1, 0.2], sd_type="median")  # type: ignore[arg-type]
+
+def test_identical_values_give_zero_sd_and_full_j():
+    res = j_from_quality_values([0.7, 0.7, 0.7])
+    assert res["sd"] == pytest.approx(0.0)
+    assert res["j"] == pytest.approx(1.0)
+
+def test_trend_requires_n_gte_1():
+    with pytest.raises(ValueError):
+        horizon_factor("trend", n=0)
+
+def test_quarantine_custom_thresholds():
+    info = tvs_quarantine_check(
+        final_score=1.0, j=0.5, penalty=2.0,
+        quarantine_penalty_threshold=1.0,
+        quarantine_j_threshold=0.3,
+    )
+    assert info["quarantine"] is True
+    assert info["reason"] == "penalty > threshold"
+
+def test_dit_requires_some_sd_input():
+    with pytest.raises(ValueError):
+        dit_residual_weight(intermediate_error_type="trend", n=4)

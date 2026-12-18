@@ -10,9 +10,8 @@ Author: Sam C. Serey (Isamantix) · CMT HumanAI Research & Development LLC
 Repo: github.com/samcserey/blast-radius-jepa-score
 """
 
-import math
 import statistics
-from typing import List, Dict, Any, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 # ---------- Layer B — SD-Adjusted Score ----------
 

@@ -2,6 +2,8 @@
 ### Dual Residual Framework · CMT HumanAI Research & Development LLC
 ### Author: Sam C. Serey (Isamantix)
 
+[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml)
+
 Weight the error. Standardize the score. Classify the remainder, don't scale the lie.
 
 ---
@@ -134,12 +136,27 @@ Repo ships no raw answers. Figure 11 is the only public raw data available to ch
 
 ---
 
+## Quick Start
+
+```
+pip install -e ".[dev]"
+pytest -v
+python examples/figure11_demo.py
+```
+
+---
+
 ## Files
 
 - `README.md` — this file
 - `SD_DEFINITION.md` — locked SD definition v1.0 (JEPA) + v1.1 (DiT)
 - `HORIZON_REGRADES.md` — Figure 11 per-question re-grade (to come)
-- `LICENSE` — to be added by counsel
+- `dual_residual.py` — reference implementation
+- `test_dual_residual.py` — test suite
+- `examples/figure11_demo.py` — runnable Figure 11 demo
+- `pyproject.toml` / `requirements.txt` — packaging and dev dependencies
+- `CITATION.cff` — how to cite
+- `LICENSE` — MIT
 
 ---
 
