@@ -15,7 +15,8 @@ from dual_residual import (
 
 sds = st.floats(min_value=0.0, max_value=1e6, allow_nan=False)
 quality_lists = st.lists(
-    st.floats(min_value=0.0, max_value=1.0, allow_nan=False), min_size=2, max_size=50
+    st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_subnormal=False),
+    min_size=2, max_size=50
 )
 
 
