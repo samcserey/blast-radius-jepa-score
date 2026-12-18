@@ -41,6 +41,26 @@ def compute_sd(
     if not all(math.isfinite(value) for value in quality_values):
         raise ValueError("quality values must be finite")
 
+    origin = quality_values[0]
+    differences = [value - origin for value in quality_values]
+    if all(value == 0.0 for value in differences):
+        return 0.0
+
+    if all(math.isfinite(value) for value in differences):
+        difference_scale = max(abs(value) for value in differences)
+        if difference_scale > 0.0:
+            scaled_differences = [value / difference_scale for value in differences]
+            scaled_mean = math.fsum(scaled_differences) / len(scaled_differences)
+            sum_squared_deviations = math.fsum(
+                (value - scaled_mean) ** 2 for value in scaled_differences
+            )
+            return difference_scale * math.sqrt(
+                sum_squared_deviations / divisor
+            )
+
+    scale = max(abs(value) for value in quality_values)
+    if scale == 0.0:
+        return 0.0
     scale = max(abs(value) for value in quality_values)
     if scale == 0.0:
         return 0.0
