@@ -10,7 +10,7 @@ Author: Sam C. Serey (Isamantix) · CMT HumanAI Research & Development LLC
 Repo: github.com/samcserey/blast-radius-jepa-score
 """
 
-import statistics
+import math
 from typing import Any, Dict, List, Literal, Optional
 
 # ---------- Layer B — SD-Adjusted Score ----------
@@ -32,11 +32,25 @@ def compute_sd(
     if len(quality_values) < 2:
         raise ValueError("Need K >= 2 quality values to compute SD")
     if sd_type == "population":
-        return statistics.pstdev(quality_values)
+        divisor = len(quality_values)
     elif sd_type == "sample":
-        return statistics.stdev(quality_values)
+        divisor = len(quality_values) - 1
     else:
         raise ValueError("sd_type must be 'population' or 'sample'")
+
+    if not all(math.isfinite(value) for value in quality_values):
+        raise ValueError("quality values must be finite")
+
+    scale = max(abs(value) for value in quality_values)
+    if scale == 0.0:
+        return 0.0
+
+    scaled_values = [value / scale for value in quality_values]
+    scaled_mean = math.fsum(scaled_values) / len(scaled_values)
+    sum_squared_deviations = math.fsum(
+        (value - scaled_mean) ** 2 for value in scaled_values
+    )
+    return scale * math.sqrt(sum_squared_deviations / divisor)
 
 def sd_adjusted_jepa_score(sd: float) -> float:
     """
