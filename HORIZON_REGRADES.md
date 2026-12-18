@@ -42,6 +42,12 @@ Per-question verbatim text and published grades are filled from Figure 11; claim
 | Reference-only | 12 | 12 | 0 Draw |
 | Horizon-weighted | 11 | 13 | -2 VLM wins |
 
+**Scope of the win counts (read before comparing with the gaps below):**
+- The 11 vs 4, 12 vs 12 and 11 vs 13 totals are claim-level counts on the two shear-flow dynamics questions (Q5 and Q6 in Section 3), not grades over all six questions.
+- The gaps below are on the 0-100 grade scale (10 x mean judge grade) over all six questions. On that scale Ours still leads after horizon-weighting (83.3 vs 58.3), so a VLM win in the claim-level count is not a VLM win on the six-question grade scale.
+- Published grades are exactly as printed in Figure 11 and are checkable: Ours 50.5 / 60 = 84.2, VLM 26.0 / 60 = 43.3.
+- Reference-only, Horizon-weighted and Blind scores are the author's own grading, not published values.
+
 **Six-question gap (same sample, same method):**
 - Published gap: 40.9
 - Reference-only gap: 28.3
