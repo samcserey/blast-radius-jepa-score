@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 keywords = ["jepa", "dit", "evaluation", "blast-radius", "sd-adjusted"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "pytest-cov", "ruff", "mypy"]
+dev = ["pytest>=7", "pytest-cov", "hypothesis", "ruff", "mypy"]
 
 [project.urls]
 Repository = "https://github.com/samcserey/blast-radius-jepa-score"

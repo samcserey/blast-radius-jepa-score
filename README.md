@@ -156,6 +156,8 @@ python examples/figure11_demo.py
 - `examples/figure11_demo.py` — runnable Figure 11 demo
 - `pyproject.toml` / `requirements.txt` — packaging and dev dependencies
 - `docs/API.md` — API reference
+- `test_properties.py` — property-based tests
+- `CHANGELOG.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` — project policies
 - `CITATION.cff` — how to cite
 - `.pre-commit-config.yaml` — optional local lint hooks (`pre-commit install`)
 - `LICENSE` — MIT
