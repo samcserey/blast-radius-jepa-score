@@ -2,7 +2,7 @@
 ### Dual Residual Framework · CMT HumanAI Research & Development LLC
 ### Author: Sam C. Serey (Isamantix)
 
-[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Weight the error. Standardize the score. Classify the remainder, don't scale the lie.
 
@@ -150,7 +150,7 @@ python examples/figure11_demo.py
 
 - `README.md` — this file
 - `SD_DEFINITION.md` — locked SD definition v1.0 (JEPA) + v1.1 (DiT)
-- `HORIZON_REGRADES.md` — Figure 11 re-grade method and totals (per-question rows pending)
+- `HORIZON_REGRADES.md` — Figure 11 re-grade method and totals (verbatim Figure 11 text + grades; claim-level rows pending)
 - `dual_residual.py` — reference implementation
 - `test_dual_residual.py` — test suite
 - `examples/figure11_demo.py` — runnable Figure 11 demo

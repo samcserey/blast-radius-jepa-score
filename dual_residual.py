@@ -61,6 +61,10 @@ def compute_sd(
     scale = max(abs(value) for value in quality_values)
     if scale == 0.0:
         return 0.0
+    scale = max(abs(value) for value in quality_values)
+    if scale == 0.0:
+        return 0.0
+
     scaled_values = [value / scale for value in quality_values]
     scaled_mean = math.fsum(scaled_values) / len(scaled_values)
     sum_squared_deviations = math.fsum(

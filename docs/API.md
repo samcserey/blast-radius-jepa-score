@@ -1,6 +1,6 @@
 # API Reference
 
-Reference implementation: [`dual_residual.py`](../dual_residual.py). Educational / illustrative only.
+Reference implementation: [`dual_residual.py`](https://github.com/samcserey/blast-radius-jepa-score/blob/main/dual_residual.py). Educational / illustrative only.
 
 ## Layer B — SD-Adjusted Score
 

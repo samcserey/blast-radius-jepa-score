@@ -9,7 +9,7 @@ description = "Dual Residual Framework: Horizon-Weighted (Blast Radius) scoring 
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "Sam C. Serey (Isamantix)" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 keywords = ["jepa", "dit", "evaluation", "blast-radius", "sd-adjusted"]
 
 [project.optional-dependencies]
