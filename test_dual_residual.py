@@ -222,9 +222,26 @@ def test_sample_sd_larger_than_population():
     assert compute_sd(q, sd_type="sample") > compute_sd(q, sd_type="population")
     assert compute_sd(q, sd_type="sample") == pytest.approx(math.sqrt(0.01252 / 4), abs=1e-3)
 
+@pytest.mark.parametrize("sd_type", ["population", "sample"])
+def test_compute_sd_tiny_values(sd_type):
+    smallest = float.fromhex("0x0.0000000000001p-1022")
+    assert compute_sd([0.0, smallest], sd_type=sd_type) == (
+        0.0 if sd_type == "population" else smallest
+    )
+    expected = 0.5e-200 if sd_type == "population" else 1e-200 / math.sqrt(2)
+    assert math.isclose(compute_sd([0, 1e-200], sd_type=sd_type), expected, rel_tol=1e-15)
+    nearby = 1e-150
+    step = math.ulp(nearby)
+    expected = step if sd_type == "population" else math.sqrt(2) * step
+    assert math.isclose(
+        compute_sd([nearby, nearby + 2 * step], sd_type=sd_type), expected, rel_tol=1e-15
+    )
+
 def test_compute_sd_rejects_bad_sd_type():
     with pytest.raises(ValueError):
         compute_sd([0.1, 0.2], sd_type="median")  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        compute_sd([0.0, 1e-200], sd_type="median")  # type: ignore[arg-type]
 
 def test_identical_values_give_zero_sd_and_full_j():
     res = j_from_quality_values([0.7, 0.7, 0.7])
