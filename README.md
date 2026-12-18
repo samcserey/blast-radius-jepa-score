@@ -2,7 +2,7 @@
 ### Dual Residual Framework · CMT HumanAI Research & Development LLC
 ### Author: Sam C. Serey (Isamantix)
 
-[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml)
+[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Weight the error. Standardize the score. Classify the remainder, don't scale the lie.
 
@@ -140,7 +140,7 @@ Repo ships no raw answers. Figure 11 is the only public raw data available to ch
 
 ```
 pip install -e ".[dev]"
-pytest -v
+pytest -v   # includes coverage (fails under 90%)
 python examples/figure11_demo.py
 ```
 
@@ -150,12 +150,14 @@ python examples/figure11_demo.py
 
 - `README.md` — this file
 - `SD_DEFINITION.md` — locked SD definition v1.0 (JEPA) + v1.1 (DiT)
-- `HORIZON_REGRADES.md` — Figure 11 per-question re-grade (to come)
+- `HORIZON_REGRADES.md` — Figure 11 re-grade method and totals (per-question rows pending)
 - `dual_residual.py` — reference implementation
 - `test_dual_residual.py` — test suite
 - `examples/figure11_demo.py` — runnable Figure 11 demo
 - `pyproject.toml` / `requirements.txt` — packaging and dev dependencies
+- `docs/API.md` — API reference
 - `CITATION.cff` — how to cite
+- `.pre-commit-config.yaml` — optional local lint hooks (`pre-commit install`)
 - `LICENSE` — MIT
 
 ---

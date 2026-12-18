@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 keywords = ["jepa", "dit", "evaluation", "blast-radius", "sd-adjusted"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff", "mypy"]
+dev = ["pytest>=7", "pytest-cov", "ruff", "mypy"]
 
 [project.urls]
 Repository = "https://github.com/samcserey/blast-radius-jepa-score"
@@ -23,6 +23,7 @@ py-modules = ["dual_residual"]
 
 [tool.pytest.ini_options]
 testpaths = ["."]
+addopts = "--cov=dual_residual --cov-report=term-missing --cov-fail-under=90"
 
 [tool.ruff]
 line-length = 100
@@ -33,3 +34,6 @@ ignore_missing_imports = true
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 ignore = ["E501"]
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']
