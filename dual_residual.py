@@ -10,6 +10,7 @@ Author: Sam C. Serey (Isamantix) · CMT HumanAI Research & Development LLC
 Repo: github.com/samcserey/blast-radius-jepa-score
 """
 
+import math
 import statistics
 from typing import Any, Dict, List, Literal, Optional
 
@@ -31,6 +32,12 @@ def compute_sd(
     """
     if len(quality_values) < 2:
         raise ValueError("Need K >= 2 quality values to compute SD")
+    scale = max(abs(value) for value in quality_values)
+    if 0 < scale < 1e-130:
+        # Python 3.9 can underflow squared deviations before calculating SD.
+        exponent = math.frexp(scale)[1]
+        scaled_values = [math.ldexp(value, -exponent) for value in quality_values]
+        return math.ldexp(compute_sd(scaled_values, sd_type=sd_type), exponent)
     if sd_type == "population":
         return statistics.pstdev(quality_values)
     elif sd_type == "sample":
