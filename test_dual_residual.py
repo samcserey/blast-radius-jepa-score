@@ -222,6 +222,27 @@ def test_sample_sd_larger_than_population():
     assert compute_sd(q, sd_type="sample") > compute_sd(q, sd_type="population")
     assert compute_sd(q, sd_type="sample") == pytest.approx(math.sqrt(0.01252 / 4), abs=1e-3)
 
+@pytest.mark.parametrize("sd_type, factor", [
+    ("population", math.sqrt(3) / 4),
+    ("sample", 0.5),
+])
+@pytest.mark.parametrize("value", [2.7684795119845547e-164, 1e-200])
+def test_compute_sd_very_small_values(sd_type, factor, value):
+    assert compute_sd([0.0, 0.0, 0.0, value], sd_type=sd_type) == pytest.approx(
+        factor * value, rel=1e-12, abs=0.0
+    )
+
+@pytest.mark.parametrize("sd_type, factor", [
+    ("population", 0.5),
+    ("sample", 1 / math.sqrt(2)),
+])
+def test_compute_sd_very_small_difference(sd_type, factor):
+    value = 1e-145
+    next_value = math.nextafter(value, math.inf)
+    assert compute_sd([value, next_value], sd_type=sd_type) == pytest.approx(
+        (next_value - value) * factor, rel=1e-12, abs=0.0
+    )
+
 def test_compute_sd_rejects_bad_sd_type():
     with pytest.raises(ValueError):
         compute_sd([0.1, 0.2], sd_type="median")  # type: ignore[arg-type]
