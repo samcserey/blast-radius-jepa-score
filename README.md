@@ -2,7 +2,7 @@
 ### Dual Residual Framework · CMT HumanAI Research & Development LLC
 ### Author: Sam C. Serey (Isamantix)
 
-[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml/badge.svg)](https://github.com/samcserey/blast-radius-jepa-score/actions/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Weight the error. Standardize the score. Classify the remainder, don't scale the lie.
 
