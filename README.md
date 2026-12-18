@@ -150,7 +150,7 @@ python examples/figure11_demo.py
 
 - `README.md` — this file
 - `SD_DEFINITION.md` — locked SD definition v1.0 (JEPA) + v1.1 (DiT)
-- `HORIZON_REGRADES.md` — Figure 11 re-grade method and totals (per-question rows pending)
+- `HORIZON_REGRADES.md` — Figure 11 re-grade method and totals (verbatim Figure 11 text + grades; claim-level rows pending)
 - `dual_residual.py` — reference implementation
 - `test_dual_residual.py` — test suite
 - `examples/figure11_demo.py` — runnable Figure 11 demo

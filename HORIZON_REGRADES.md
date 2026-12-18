@@ -6,7 +6,7 @@
 
 This file shows HOW the 11-4 → 12-12 → 11-13 re-grade was done.
 Totals are measured from the paper's published answers.
-Per-question rows are to be filled verbatim from Figure 11.
+Per-question verbatim text and published grades are filled from Figure 11; claim-level re-grade rows are pending.
 
 ---
 
@@ -52,22 +52,39 @@ Validator failure is specific to dynamics and prediction, where horizon matters.
 
 ---
 
-## 3. Per-Question Re-Grade Table — FILL FROM FIGURE 11
+## 3. Per-Question Re-Grade Table — Figure 11
 
 Fill each row verbatim from Figure 11. Do NOT paraphrase the Reference.
 If a question has multiple claims, split into sub-rows (e.g., 3a, 3b).
 
-| Q | Figure 11 Question (Verbatim) | JEPA / Ours Answer (Verbatim) | VLM Answer (Verbatim) | Reference (Verbatim) | Published Winner | Reference-Only Winner | Error Type (Location / Trend) | H | Horizon-Weighted Winner | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [Paste Q1] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Location] | 1 | [JEPA / VLM] | [e.g., Location claim, 1 snapshot enough] |
-| 2 | [Paste Q2] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Trend] | N=4 | [JEPA / VLM] | [e.g., "slowly expanding" needs 4+ snapshots, only 4 provided] |
-| 3a | [Paste Q3, Claim A] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Location] | 1 | [JEPA / VLM] | |
-| 3b | [Paste Q3, Claim B] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Trend] | N=4 | [JEPA / VLM] | |
-| 4 | [Paste Q4] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Location / Trend] | [1 / N] | [JEPA / VLM] | |
-| 5 | [Paste Q5] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Location / Trend] | [1 / N] | [JEPA / VLM] | |
-| 6 | [Paste Q6] | [Paste] | [Paste] | [Paste] | [JEPA / VLM] | [JEPA / VLM] | [Location / Trend] | [1 / N] | [JEPA / VLM] | |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| **TOTAL** | | | | | **11 vs 4** | **12 vs 12** | | | **11 vs 13** | Totals must match Section 2 |
+Source: Platonic Reasoning, Figure 11 (p. 14). Text is copied as shown in the figure; "…" marks the paper's own truncation.
+Grades are the paper's published grades (mean of two judges, out of 10).
+
+### 3a. Verbatim text and published grades
+
+| Q | Type | System / Window | Figure 11 Question | JEPA / Ours Answer | VLM Answer | Reference | Ours | VLM | Published Winner |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | System | Euler multi-quadrant gas dynamics | What physical system and governing equations are depicted in this simulation snapshot? | The snapshot shows a two-dimensional, four-quadrant Riemann problem for an inviscid, compressible gas governed by the Euler equations of fluid dynamics. The simulation uses the compressible Euler system (conservation of mass, momentum… | It shows a two-dimensional inviscid γ = 1.4 air model governed by the Euler equations, where a symmetric arrangement of shock waves and contact discontinuities has emerged from the initial four-quadrant Riemann problem. | It shows a compressible, inviscid gas evolving according to the two-dimensional Euler equations, initialized as a four-quadrant Riemann problem. | 10.0 | 10.0 | Tie |
+| 2 | System | Rayleigh-Bénard convection | How would the pattern change if the Rayleigh number were reduced by an order of magnitude? | Reducing the Rayleigh number by a factor of ten weakens the buoyancy drive, so the convective rolls become larger and more regular and the flow speed drops. The pattern typically shifts from… | Lowering the Rayleigh number to 10^10 would suppress the vigorous plumes, leading to smoother buoyancy contours and more subdued velocity fields, as the buoyancy force would be weaker relative to viscous damping. | Reducing the Rayleigh number to 10^7 would weaken the buoyancy forcing, leading to larger, more coherent convection cells and a less turbulent, more steady roll-like pattern. | 10.0 | 3.0 | JEPA |
+| 3 | System | Shear flow | How does the interaction of the two shear layers influence the development of structures in the flow over time? | The neighboring shear layers roll up into counter-rotating vortices that quickly interact, stretching and tilting each other's vorticity; this mutual straining amplifies the initial perturbations and produces a cascade of increasingly fine… | The coexistence of the two shear layers leads to a symmetric pattern of vortex rolls that interact and merge, creating complex filamentary structures of the tracer that evolve as the flow becomes… | The shear layers roll up into vortices that interact and merge, producing a turbulent cascade that continuously stretches and folds the tracer field, enhancing mixing. | 10.0 | 9.0 | JEPA |
+| 4 | System | Turbulent radiative layer | What practical implication does this snapshot suggest about radiative cooling in astrophysical shear layers? | The snapshot shows that a turbulent shear layer formed by hot and cold gas mixes and then radiates away its thermal energy on a timescale comparable to the dynamical time (t_cool ≈… | It indicates that radiative cooling can suppress the growth of shear-driven instabilities, implying that in cooling astrophysical plasmas, shear layers may remain more coherent and less turbulent than in adiabatic models. | It indicates that turbulence can quickly generate intermediate-temperature gas that cools efficiently, implying that radiative cooling can be a dominant energy-loss mechanism in shear-driven mixing layers in astrophysical… | 9.5 | 0.0 | JEPA |
+| 5 | Dynamics | Shear flow | What changes do you observe in the vortical activity and kinetic energy over the four snapshots? | The vortical activity does not change appreciably from one snapshot to the next – the same coherent structures and banded pattern persist and the intensity in each region remains essentially steady. Likewise… | The overall vortical activity remains steady, the kinetic energy is nearly constant, and the pattern does not drift or evolve noticeably during the window. | Over the window the overall vortical intensity remains steady and the kinetic energy is nearly constant, although the detailed pattern reshapes too quickly to be described as a… | 6.0 | 2.5 | JEPA |
+| 6 | Dynamics | Shear flow | Based on the current state, what would you predict for the next few snapshots—where might activity intensify or diminish? | The vortical activity will probably stay concentrated in the central and lower parts of the domain, with the intense patches persisting or slowly expanding into the surrounding weak-vortex regions. The calm top-right… | The top and bottom regions are expected to gain vortical strength, while the already strong bottom-left and top-left zones should remain active; the right side is likely to stay weak. | The simulation is likely to maintain the same pattern, with the central and left regions staying strongly vortical and the weak corners remaining calm; no significant intensification or… | 5.0 | 1.5 | JEPA |
+
+Published grade sums (six questions): Ours 50.5, VLM 26.0.
+Published winners by grade: Ours 5, VLM 0, Tie 1 (matches the paper's "higher on 5 of 6, never lower").
+
+### 3b. Re-grade (to be completed by author)
+
+Error Type, H, and the Reference-only / Horizon-weighted winners require claim-level judgment and are not inferable from the figure alone.
+The claim-level counts behind 11 vs 4, 12 vs 12 and 11 vs 13 are not reproducible from the six grades above; split each answer into claims (rows 5a, 5b, ...) to reproduce them.
+
+| Q | Claim | Error Type (Location / Trend) | H | Reference-Only Winner | Horizon-Weighted Winner | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 6 | Ours: "slowly expanding" | TBD | TBD | TBD | TBD | Candidate Trend claim; Reference says "no significant intensification" |
+| 6 | VLM: "top and bottom regions are expected to gain vortical strength" | TBD | TBD | TBD | TBD | Candidate Location claim |
+| ... | ... | ... | ... | ... | ... | ... |
+| **TOTAL** | | | | **12 vs 12** | **11 vs 13** | Published: 11 vs 4. Totals must match Section 2 once claim rows are filled |
 
 **How to fill H:**
 - If claim is Location: H = 1
