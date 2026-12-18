@@ -74,17 +74,27 @@ Grades are the paper's published grades (mean of two judges, out of 10).
 Published grade sums (six questions): Ours 50.5, VLM 26.0.
 Published winners by grade: Ours 5, VLM 0, Tie 1 (matches the paper's "higher on 5 of 6, never lower").
 
-### 3b. Re-grade (to be completed by author)
+### 3b. Re-grade (author's tallies; claim-level rows pending)
 
-Error Type, H, and the Reference-only / Horizon-weighted winners require claim-level judgment and are not inferable from the figure alone.
-The claim-level counts behind 11 vs 4, 12 vs 12 and 11 vs 13 are not reproducible from the six grades above; split each answer into claims (rows 5a, 5b, ...) to reproduce them.
+Scope of the Reference-only re-grade: the two shear-flow dynamics questions (Q5 and Q6 above; called Q1 and Q2 in the author's write-up).
+Counts below are the author's claim-level tallies (JEPA / Ours = "MLV"). The individual claims behind each count are not yet listed.
 
-| Q | Claim | Error Type (Location / Trend) | H | Reference-Only Winner | Horizon-Weighted Winner | Notes |
+| Q (this file) | Q (write-up) | Reference-Only tally (VLM - Ours) | Reference-Only Winner | Note |
+| :--- | :--- | :--- | :--- | :--- |
+| 5 | Q1 | 7 - 6 | VLM | Question is temporal; the Map is spatial. Ours: "same coherent structures and banded pattern persist" judged a stronger false than VLM's "does not drift or evolve noticeably". |
+| 6 | Q2 | 5 - 6 | Ours | Ours: "slowly expanding" (Trend). VLM: "top and bottom regions are expected to gain vortical strength". |
+| **Sum** | | **12 - 12** | **Draw** | Matches Section 2 Reference-only |
+
+Horizon-weighted (11 vs 13) requires the per-claim Error Type, H and Strength below. Rows are TBD until the claims are listed.
+
+| Q | Claim | Error Type (Location / Trend) | H | Strength | Horizon-Weighted effect | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 6 | Ours: "slowly expanding" | TBD | TBD | TBD | TBD | Candidate Trend claim; Reference says "no significant intensification" |
-| 6 | VLM: "top and bottom regions are expected to gain vortical strength" | TBD | TBD | TBD | TBD | Candidate Location claim |
-| ... | ... | ... | ... | ... | ... | ... |
-| **TOTAL** | | | | **12 vs 12** | **11 vs 13** | Published: 11 vs 4. Totals must match Section 2 once claim rows are filled |
+| 6 | Ours: "slowly expanding into the surrounding weak-vortex regions" | Trend (author) | N=4 | TBD | TBD | 4 snapshots cannot prove expansion over 10 / 100 snapshots. Reference: weak corners remain calm; no significant intensification. |
+| 6 | VLM: "top and bottom regions are expected to gain vortical strength" | Location (author) | 1 | TBD | TBD | Falsifiable in one snapshot. |
+| ... | ... | ... | ... | ... | ... | Add remaining claims for Q5 and Q6 |
+| **TOTAL** | | | | | **11 vs 13** | Published: 11 vs 4. Reference-only: 12 vs 12 |
+
+**Long-horizon risk:** if the Trend claim is reused as a reference, the error compounds in later steps.
 
 **How to fill H:**
 - If claim is Location: H = 1
