@@ -224,6 +224,7 @@ def test_sample_sd_larger_than_population():
 
 @pytest.mark.parametrize("sd_type", ["population", "sample"])
 def test_compute_sd_tiny_values(sd_type):
+    assert compute_sd([0.0, 0.0], sd_type=sd_type) == 0.0
     smallest = float.fromhex("0x0.0000000000001p-1022")
     assert compute_sd([0.0, smallest], sd_type=sd_type) == (
         0.0 if sd_type == "population" else smallest
@@ -235,6 +236,12 @@ def test_compute_sd_tiny_values(sd_type):
     expected = step if sd_type == "population" else math.sqrt(2) * step
     assert math.isclose(
         compute_sd([nearby, nearby + 2 * step], sd_type=sd_type), expected, rel_tol=1e-15
+    )
+    expected = 1e308 if sd_type == "population" else math.sqrt(2) * 1e308
+    assert math.isclose(
+        compute_sd([-1e308, 1e308], sd_type=sd_type),
+        expected,
+        rel_tol=1e-15,
     )
 
 def test_compute_sd_rejects_bad_sd_type():

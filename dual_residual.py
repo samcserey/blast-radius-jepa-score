@@ -11,7 +11,6 @@ Repo: github.com/samcserey/blast-radius-jepa-score
 """
 
 import math
-import statistics
 from typing import Any, Dict, List, Literal, Optional
 
 # ---------- Layer B — SD-Adjusted Score ----------
@@ -32,19 +31,42 @@ def compute_sd(
     """
     if len(quality_values) < 2:
         raise ValueError("Need K >= 2 quality values to compute SD")
-    if all(isinstance(value, (int, float)) for value in quality_values):
-        magnitude = max(abs(value) for value in quality_values)
-        # Leave headroom for squaring differences between nearby floats.
-        if 0 < magnitude < 2.0 ** -480:
-            _, exponent = math.frexp(magnitude)
-            scaled = [math.ldexp(value, -exponent) for value in quality_values]
-            return math.ldexp(compute_sd(scaled, sd_type), exponent)
     if sd_type == "population":
-        return statistics.pstdev(quality_values)
+        divisor = len(quality_values)
     elif sd_type == "sample":
-        return statistics.stdev(quality_values)
+        divisor = len(quality_values) - 1
     else:
         raise ValueError("sd_type must be 'population' or 'sample'")
+
+    if not all(math.isfinite(value) for value in quality_values):
+        raise ValueError("quality values must be finite")
+
+    origin = quality_values[0]
+    differences = [value - origin for value in quality_values]
+    if all(value == 0.0 for value in differences):
+        return 0.0
+
+    if all(math.isfinite(value) for value in differences):
+        difference_scale = max(abs(value) for value in differences)
+        if difference_scale > 0.0:
+            scaled_differences = [value / difference_scale for value in differences]
+            scaled_mean = math.fsum(scaled_differences) / len(scaled_differences)
+            sum_squared_deviations = math.fsum(
+                (value - scaled_mean) ** 2 for value in scaled_differences
+            )
+            return difference_scale * math.sqrt(
+                sum_squared_deviations / divisor
+            )
+
+    scale = max(abs(value) for value in quality_values)
+    if scale == 0.0:
+        return 0.0
+    scaled_values = [value / scale for value in quality_values]
+    scaled_mean = math.fsum(scaled_values) / len(scaled_values)
+    sum_squared_deviations = math.fsum(
+        (value - scaled_mean) ** 2 for value in scaled_values
+    )
+    return scale * math.sqrt(sum_squared_deviations / divisor)
 
 def sd_adjusted_jepa_score(sd: float) -> float:
     """

@@ -37,6 +37,14 @@ def test_sd_non_negative_and_sample_ge_population(values):
     assert compute_sd(values, sd_type="sample") >= pop - 1e-12
 
 
+def test_compute_sd_handles_subnormal_values():
+    values = [0.0, 5e-324]
+    pop = compute_sd(values)
+    assert pop >= 0.0
+    assert pop == pytest.approx(5e-324)
+    assert compute_sd(values, sd_type="sample") >= pop
+
+
 @given(quality_lists)
 def test_j_from_values_matches_formula(values):
     res = j_from_quality_values(values)
