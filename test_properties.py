@@ -15,7 +15,7 @@ from dual_residual import (
 
 sds = st.floats(min_value=0.0, max_value=1e6, allow_nan=False)
 quality_lists = st.lists(
-    st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_subnormal=False),
+    st.floats(min_value=0.0, max_value=1.0, allow_nan=False),
     min_size=2, max_size=50
 )
 
@@ -36,6 +36,14 @@ def test_sd_non_negative_and_sample_ge_population(values):
     pop = compute_sd(values)
     assert pop >= 0.0
     assert compute_sd(values, sd_type="sample") >= pop - 1e-12
+
+
+def test_compute_sd_handles_subnormal_values():
+    values = [0.0, 5e-324]
+    pop = compute_sd(values)
+    assert pop >= 0.0
+    assert pop == pytest.approx(5e-324)
+    assert compute_sd(values, sd_type="sample") >= pop
 
 
 @given(quality_lists)
