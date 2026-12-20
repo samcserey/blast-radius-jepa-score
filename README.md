@@ -135,6 +135,10 @@ Repo ships no raw answers. Figure 11 is the only public raw data available to ch
 - Licensee keeps its models. Licensor receives the residual.
 
 See [LICENSE-METHOD.md](LICENSE-METHOD.md) for the method licensing summary.
+Drafts for legal review are available for a
+[research-only license](docs/drafts/RESEARCH-LICENSE-DRAFT.md) and a
+[commercial agreement](docs/drafts/COMMERCIAL-AGREEMENT-DRAFT.md). They are not
+in effect and do not change the existing MIT license.
 
 ---
 
