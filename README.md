@@ -134,6 +134,8 @@ Repo ships no raw answers. Figure 11 is the only public raw data available to ch
 - Licensor: CMT HumanAI Research & Development LLC
 - Licensee keeps its models. Licensor receives the residual.
 
+See [LICENSE-METHOD.md](LICENSE-METHOD.md) for the method licensing summary.
+
 ---
 
 ## Quick Start
@@ -161,6 +163,7 @@ python examples/figure11_demo.py
 - `CITATION.cff` — how to cite
 - `.pre-commit-config.yaml` — optional local lint hooks (`pre-commit install`)
 - `LICENSE` — MIT
+- `LICENSE-METHOD.md` — non-binding method terms
 
 ---
 
